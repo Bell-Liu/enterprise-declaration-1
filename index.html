@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天津进出境高风险特殊物品联合监管体系 - 企业工作台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        govblue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af', 
+                            900: '#1e3a8a',
+                        }
+                    },
+                    screens: {
+                        '2xl': '1536px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自定义滚动条样式 */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .square-input {
+            border-radius: 0 !important;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 隐藏原生滚动条但允许滚动 */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-200 text-slate-800 font-sans antialiased">
+
+    <div class="max-w-[2560px] w-full mx-auto h-screen flex overflow-hidden bg-slate-50 relative shadow-2xl">
+
+        <div id="mobile-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-20 hidden md:hidden backdrop-blur-sm transition-opacity"></div>
+
+        <aside id="sidebar" class="absolute md:relative z-30 w-64 xl:w-72 shrink-0 bg-govblue-900 text-white flex flex-col shadow-xl transition-transform duration-300 -translate-x-full md:translate-x-0 h-full">
+            <div class="h-16 xl:h-20 flex items-center justify-between px-4 bg-govblue-800 shadow-md shrink-0">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-shield-virus text-2xl text-blue-300 mr-3"></i>
+                    <h1 class="text-sm xl:text-base font-bold leading-tight tracking-wide">
+                        进出境特殊物品<br>联合监管体系
+                    </h1>
+                </div>
+                <button onclick="toggleSidebar()" class="md:hidden text-blue-200 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-4 space-y-1 xl:space-y-2">
+                <a href="#" onclick="switchMenu('dashboard')" id="nav-dashboard" class="nav-item flex items-center px-6 py-3 xl:py-4 bg-govblue-700 border-l-4 border-blue-400 text-white transition-colors">
+                    <i class="fa-solid fa-chart-pie w-6 text-center text-lg xl:text-xl"></i>
+                    <span class="ml-3 font-medium xl:text-lg">工作台首页</span>
+                </a>
+                
+                <div class="px-6 py-3 text-xs xl:text-sm font-semibold text-blue-300 uppercase tracking-wider mt-4 mb-1">
+                    资质申报
+                </div>
+                
+                <a href="#" onclick="switchMenu('unit-app')" id="nav-unit-app" class="nav-item flex items-center px-6 py-3 xl:py-4 text-blue-200 hover:bg-govblue-800 border-l-4 border-transparent hover:border-blue-400 transition-colors">
+                    <i class="fa-solid fa-building-circle-check w-6 text-center text-lg xl:text-xl"></i>
+                    <span class="ml-3 font-medium xl:text-lg">试点单位认证</span>
+                </a>
+                
+                <a href="#" onclick="switchMenu('item-app')" id="nav-item-app" class="nav-item flex items-center px-6 py-3 xl:py-4 text-blue-200 hover:bg-govblue-800 border-l-4 border-transparent hover:border-blue-400 transition-colors">
+                    <i class="fa-solid fa-box-archive w-6 text-center text-lg xl:text-xl"></i>
+                    <span class="ml-3 font-medium xl:text-lg">试点物品申报</span>
+                </a>
+            </nav>
+
+            <div class="p-4 xl:p-6 bg-govblue-950 border-t border-govblue-800 shrink-0">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 xl:w-10 xl:h-10 bg-blue-100 rounded-full flex items-center justify-center text-govblue-800 font-bold xl:text-lg shrink-0">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="ml-3 overflow-hidden min-w-0">
+                        <p class="text-sm xl:text-base font-medium text-white truncate">天津某生物药业</p>
+                        <p class="text-xs xl:text-sm text-blue-300 flex items-center mt-0.5 truncate">
+                            <i class="fa-solid fa-microchip mr-1"></i> CA已认证
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col h-full overflow-hidden relative min-w-0">
+            <header class="h-16 xl:h-20 bg-white shadow-sm flex items-center justify-between px-4 md:px-6 xl:px-8 z-10 shrink-0">
+                <div class="flex items-center min-w-0">
+                    <button onclick="toggleSidebar()" class="md:hidden text-slate-500 hover:text-govblue-600 mr-4 shrink-0">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                    <h2 id="page-title" class="text-base md:text-lg xl:text-xl font-semibold text-slate-700 truncate">工作台首页</h2>
+                </div>
+                <div class="flex items-center space-x-3 md:space-x-6 shrink-0">
+                    <button class="text-slate-400 hover:text-govblue-600 transition-colors relative">
+                        <i class="fa-solid fa-bell text-lg xl:text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] xl:text-xs font-bold px-1.5 py-0.5 rounded-full">3</span>
+                    </button>
+                    <div class="h-6 w-px bg-slate-200"></div>
+                    <button onclick="showCustomModal('确认要退出系统并拔出 CA 证书吗？')" class="text-sm xl:text-base text-slate-500 hover:text-red-600 font-medium flex items-center">
+                        <i class="fa-solid fa-right-from-bracket md:mr-2"></i> <span class="hidden md:inline">退出</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-4 md:p-6 xl:p-8" id="main-content">
+                
+                <div id="view-dashboard" class="fade-in block w-full">
+                    <div class="bg-red-50 border-l-4 border-red-500 p-4 md:p-5 xl:p-6 mb-4 md:mb-6 rounded-r-lg shadow-sm">
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-snowflake text-red-500 text-xl xl:text-2xl mr-3 mt-0.5 shrink-0"></i>
+                            <div class="min-w-0">
+                                <h3 class="text-red-800 font-bold text-sm md:text-base xl:text-lg truncate">紧急预警：企业已被冻结（暂停通关便利化措施）</h3>
+                                <p class="text-red-600 text-xs md:text-sm xl:text-base mt-1.5 leading-relaxed">因各部委日常监管发现严重违规，您有一项待处理的整改任务。请立即前往“试点物品申报 - 部委日常监管企业整改”处理。逾期或整改不通过将面临被列入黑名单（2年内禁入）的风险。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 md:p-5 xl:p-6 mb-4 md:mb-6 xl:mb-8 rounded-r-lg shadow-sm">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-circle-check text-blue-500 text-xl xl:text-2xl mr-3 shrink-0"></i>
+                            <div class="min-w-0">
+                                <h3 class="text-blue-800 font-medium text-sm md:text-base xl:text-lg truncate">CA 证书已连接，单一窗口数据已自动同步。</h3>
+                                <p class="text-blue-600 text-xs md:text-sm xl:text-base mt-1 truncate">您有 1 条新的退回整改意见，请在下方进度面板查看处理。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md border border-slate-100 overflow-hidden mb-6 w-full">
+                        <div class="px-4 md:px-6 py-4 xl:py-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-50/50 gap-2">
+                            <h3 class="text-base md:text-lg xl:text-xl font-semibold text-slate-800 flex items-center">
+                                <i class="fa-solid fa-timeline text-govblue-600 mr-2"></i> 申报与物流进度追踪
+                            </h3>
+                            <span class="bg-amber-100 text-amber-700 text-xs xl:text-sm font-bold px-2 py-1 rounded">单号: TJ-20260522-001</span>
+                        </div>
+                        
+                        <div class="p-4 md:p-6 xl:p-10 w-full">
+                            <div class="relative max-w-5xl mx-auto w-full">
+                                <div class="absolute left-4 md:left-5 top-4 bottom-4 w-0.5 bg-slate-200 square-input"></div>
+                                
+                                <div class="relative flex items-start mb-6 md:mb-8 group cursor-pointer" onclick="showNodeDetails('node1')">
+                                    <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-green-500 flex items-center justify-center ring-4 ring-white z-10 shadow flex-shrink-0 mt-1">
+                                        <i class="fa-solid fa-check text-white text-xs md:text-sm"></i>
+                                    </div>
+                                    <div class="ml-4 md:ml-6 bg-slate-50 border border-slate-200 p-4 md:p-5 xl:p-6 w-full square-input hover:border-green-400 transition-colors shadow-sm">
+                                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-1 xl:mb-2 gap-1">
+                                            <h4 class="font-semibold text-slate-800 text-sm md:text-base xl:text-lg">企业提交资料 (资质验核)</h4>
+                                            <span class="text-xs xl:text-sm text-slate-500">2026-05-20 10:30</span>
+                                        </div>
+                                        <p class="text-xs md:text-sm xl:text-base text-slate-600">智能体预审通过，已流转至专家库分配。</p>
+                                    </div>
+                                </div>
+
+                                <div class="relative flex items-start mb-6 md:mb-8 group cursor-pointer" onclick="showNodeDetails('node2')">
+                                    <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-red-500 flex items-center justify-center ring-4 ring-white z-10 shadow flex-shrink-0 mt-1">
+                                        <i class="fa-solid fa-xmark text-white text-xs md:text-sm"></i>
+                                    </div>
+                                    <div class="ml-4 md:ml-6 bg-red-50 border border-red-200 p-4 md:p-5 xl:p-6 w-full square-input shadow-sm">
+                                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-1 xl:mb-2 gap-1">
+                                            <h4 class="font-semibold text-red-800 text-sm md:text-base xl:text-lg">专家风险评估 - 需整改</h4>
+                                            <span class="text-xs xl:text-sm text-red-600 font-medium">当前节点 (待处理)</span>
+                                        </div>
+                                        <p class="text-xs md:text-sm xl:text-base text-red-700 mt-2 leading-relaxed"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 专家意见：附件3中的风险控制措施描述不够详尽，请补充废弃物处理的具体流程及合作方资质证明，重新提交。</p>
+                                        <button onclick="event.stopPropagation(); openExpertRectificationModal('TJ-20260522-001')" class="mt-4 bg-red-600 hover:bg-red-700 text-white text-xs md:text-sm xl:text-base px-5 md:px-6 py-2 square-input transition-colors shadow">
+                                            立即去整改
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="relative flex items-start mb-6 md:mb-8 opacity-50">
+                                    <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-200 flex items-center justify-center ring-4 ring-white z-10 flex-shrink-0 mt-1">
+                                        <i class="fa-solid fa-users text-slate-500 text-xs md:text-sm"></i>
+                                    </div>
+                                    <div class="ml-4 md:ml-6 border border-slate-200 p-4 md:p-5 xl:p-6 w-full square-input">
+                                        <h4 class="font-semibold text-slate-500 text-sm md:text-base xl:text-lg">多部门综合评估 (12部委)</h4>
+                                        <p class="text-xs md:text-sm xl:text-base text-slate-400 mt-1">等待专家风险评估通过后触发</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="relative flex items-start opacity-50">
+                                    <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-200 flex items-center justify-center ring-4 ring-white z-10 flex-shrink-0 mt-1">
+                                        <i class="fa-solid fa-truck-fast text-slate-500 text-xs md:text-sm"></i>
+                                    </div>
+                                    <div class="ml-4 md:ml-6 border border-slate-200 p-4 md:p-5 xl:p-6 w-full square-input">
+                                        <h4 class="font-semibold text-slate-500 text-sm md:text-base xl:text-lg">海关查验与境内运输</h4>
+                                        <p class="text-xs md:text-sm xl:text-base text-slate-400 mt-1">出具综合评估意见后，由隶属海关记录物流节点</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-unit-app" class="fade-in hidden w-full">
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-4 md:p-5 xl:p-6 mb-6 shadow-sm flex items-center w-full">
+                        <i class="fa-solid fa-clock-rotate-left text-amber-500 text-lg xl:text-2xl mr-3 shrink-0"></i>
+                        <h3 class="text-amber-800 font-medium text-sm md:text-base xl:text-lg">温馨提示：试点单位资质审核通过后，有效期为 <span class="font-bold text-red-600 text-base xl:text-xl mx-1">3</span> 年。</h3>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md border border-slate-100 mb-6 overflow-hidden w-full">
+                        <div class="px-4 md:px-6 py-4 xl:py-5 border-b border-slate-100 bg-slate-50/50">
+                            <h3 class="text-base md:text-lg xl:text-xl font-semibold text-slate-800 flex items-center">
+                                <i class="fa-solid fa-file-signature text-govblue-600 mr-2"></i> 基础信息录入 (单一窗口获取)
+                            </h3>
+                        </div>
+                        <div class="p-4 md:p-6 xl:p-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 xl:gap-6">
+                                <div>
+                                    <label class="block text-xs md:text-sm xl:text-base font-medium text-slate-700 mb-1.5">企业名称</label>
+                                    <input type="text" value="天津滨海诺诚生物医药科技有限公司" readonly class="w-full bg-slate-100 border border-slate-300 text-slate-600 px-3 py-2 xl:py-3 square-input focus:outline-none text-sm md:text-base">
+                                </div>
+                                <div>
+                                    <label class="block text-xs md:text-sm xl:text-base font-medium text-slate-700 mb-1.5">统一社会信用代码</label>
+                                    <input type="text" value="91120116MA06XXXXXX" readonly class="w-full bg-slate-100 border border-slate-300 text-slate-600 px-3 py-2 xl:py-3 square-input focus:outline-none text-sm md:text-base">
+                                </div>
+                                <div>
+                                    <label class="block text-xs md:text-sm xl:text-base font-medium text-slate-700 mb-1.5">法人代表信息</label>
+                                    <input type="text" value="张三 (身份证: 1201011980...)" readonly class="w-full bg-slate-100 border border-slate-300 text-slate-600 px-3 py-2 xl:py-3 square-input focus:outline-none text-sm md:text-base">
+                                </div>
+                                <div>
+                                    <label class="block text-xs md:text-sm xl:text-base font-medium text-slate-700 mb-1.5">经办人联系方式 <span class="text-red-500">*</span></label>
+                                    <input type="text" placeholder="请输入手机号码" class="w-full border border-slate-300 text-slate-800 px-3 py-2 xl:py-3 square-input focus:border-govblue-500 focus:ring-1 focus:ring-govblue-500 transition-colors outline-none text-sm md:text-base">
+                                </div>
+                            </div>
+
+                            <hr class="my-6 xl:my-8 border-slate-200">
+                            
+                            <h4 class="text-sm md:text-base xl:text-lg font-semibold text-slate-700 mb-4 xl:mb-6">生物安全管理体系确验</h4>
+                            <div class="space-y-3 xl:space-y-5">
+                                <label class="flex items-start cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 xl:w-5 xl:h-5 mt-0.5 text-govblue-600 square-input border-slate-300 focus:ring-govblue-500 shrink-0">
+                                    <span class="ml-3 text-slate-700 text-xs md:text-sm xl:text-base leading-snug">本单位已建立健全的生物安全内控制度并指定专人负责。</span>
+                                </label>
+                                <label class="flex items-start cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 xl:w-5 xl:h-5 mt-0.5 text-govblue-600 square-input border-slate-300 focus:ring-govblue-500 shrink-0">
+                                    <span class="ml-3 text-slate-700 text-xs md:text-sm xl:text-base leading-snug">本单位具有二级及以上级别的病原微生物实验室资质。</span>
+                                </label>
+                                <label class="flex items-start cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 xl:w-5 xl:h-5 mt-0.5 text-govblue-600 square-input border-slate-300 focus:ring-govblue-500 shrink-0">
+                                    <span class="ml-3 text-slate-700 text-xs md:text-sm xl:text-base leading-snug">本单位已具备特殊物品全流程追溯的信息管理系统及视频监控管理能力。</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md border border-slate-100 mb-6 overflow-hidden w-full">
+                        <div class="px-4 md:px-6 py-4 xl:py-5 border-b border-slate-100 bg-slate-50/50">
+                            <h3 class="text-base md:text-lg xl:text-xl font-semibold text-slate-800 flex items-center">
+                                <i class="fa-solid fa-cloud-arrow-up text-govblue-600 mr-2"></i> 证明材料上传
+                            </h3>
+                        </div>
+                        <div class="p-4 md:p-6 xl:p-8">
+                            <div class="bg-blue-50 text-blue-800 text-xs xl:text-sm p-3 xl:p-4 mb-4 xl:mb-6 square-input border border-blue-200 leading-relaxed">
+                                <i class="fa-solid fa-circle-info mr-1"></i> 支持上传格式限制为：PDF, Word, Excel, PNG, JPG。请下载模板后填写并加盖公章上传。
+                            </div>
+                            
+                            <div class="overflow-x-auto mb-6 w-full">
+                                <table class="w-full min-w-[800px] border-collapse border border-slate-300 text-sm xl:text-base text-left">
+                                    <thead class="bg-slate-100 text-slate-700">
+                                        <tr>
+                                            <th class="border border-slate-300 p-3 xl:p-4 font-medium w-1/2">必须提供的材料</th>
+                                            <th class="border border-slate-300 p-3 xl:p-4 font-medium w-1/4">模板下载</th>
+                                            <th class="border border-slate-300 p-3 xl:p-4 font-medium w-1/4 text-center">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="border border-slate-300 p-3 xl:p-4">1. 《天津市进出境高风险特殊物品联合监管机制试点单位申请表》(附件1-1)</td>
+                                            <td class="border border-slate-300 p-3 xl:p-4"><a href="#" class="text-govblue-600 hover:underline"><i class="fa-solid fa-download mr-1"></i>下载模板</a></td>
+                                            <td class="border border-slate-300 p-3 xl:p-4 text-center">
+                                                <button class="border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 px-4 py-1.5 square-input text-xs xl:text-sm whitespace-nowrap"><i class="fa-solid fa-upload mr-1"></i>上传文件</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border border-slate-300 p-3 xl:p-4">2. 《天津市进出境高风险特殊物品联合监管机制试点单位申请书》(附件1-2)</td>
+                                            <td class="border border-slate-300 p-3 xl:p-4"><a href="#" class="text-govblue-600 hover:underline"><i class="fa-solid fa-download mr-1"></i>下载模板</a></td>
+                                            <td class="border border-slate-300 p-3 xl:p-4 text-center">
+                                                <button class="border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 px-4 py-1.5 square-input text-xs xl:text-sm whitespace-nowrap"><i class="fa-solid fa-upload mr-1"></i>上传文件</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border border-slate-300 p-3 xl:p-4">3. 资质、凭证类资料扫描件清单 (附件1-3，打包ZIP)</td>
+                                            <td class="border border-slate-300 p-3 xl:p-4 text-slate-400">-</td>
+                                            <td class="border border-slate-300 p-3 xl:p-4 text-center">
+                                                <button class="border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 px-4 py-1.5 square-input text-xs xl:text-sm whitespace-nowrap"><i class="fa-solid fa-upload mr-1"></i>上传文件</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="flex flex-col sm:flex-row justify-end mt-4 gap-3">
+                                <button class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-6 py-2 xl:py-3 xl:px-8 square-input font-medium transition-colors w-full sm:w-auto text-sm md:text-base">暂存草稿</button>
+                                <button onclick="showCustomModal('材料提交后将进入智能体预审阶段，是否确认提交？')" class="bg-govblue-600 hover:bg-govblue-700 text-white px-6 py-2 xl:py-3 xl:px-8 square-input font-medium transition-colors shadow-md w-full sm:w-auto text-sm md:text-base">提交申请</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-item-app" class="fade-in hidden w-full">
+                    <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 md:p-5 xl:p-6 mb-6 shadow-sm flex items-start sm:items-center w-full">
+                        <i class="fa-solid fa-circle-exclamation text-indigo-500 text-lg xl:text-2xl mr-3 mt-0.5 sm:mt-0 shrink-0"></i>
+                        <h3 class="text-indigo-800 font-medium text-xs md:text-sm xl:text-base min-w-0 leading-relaxed">
+                            物品申报提示：专家物品风险评估报告有效期 <span class="font-bold text-red-600 mx-1">1</span> 年；12部委综合评估意见有效期 <span class="font-bold text-red-600 mx-1">半年</span>。<br>
+                            <span class="text-indigo-600 mt-0.5 block">若为快到期重新申请（距过期<170天），系统将自动跳过企业初审、专家审核，直达部委综合评估环节。</span>
+                        </h3>
+                    </div>
+
+                    <div class="flex border-b border-slate-300 mb-6 overflow-x-auto scrollbar-hide w-full">
+                        <button onclick="switchItemTab('tab-new')" id="btn-tab-new" class="whitespace-nowrap px-5 md:px-6 py-3 xl:py-4 bg-white border-t border-l border-r border-slate-300 text-govblue-700 font-medium text-sm xl:text-base square-input -mb-px shrink-0">
+                            首次新申请
+                        </button>
+                        <button onclick="switchItemTab('tab-renew')" id="btn-tab-renew" class="whitespace-nowrap px-5 md:px-6 py-3 xl:py-4 bg-slate-100 border-b border-slate-300 text-slate-500 hover:text-slate-700 font-medium text-sm xl:text-base square-input transition-colors shrink-0">
+                            到期重新申请
+                        </button>
+                        <button onclick="switchItemTab('tab-rectify')" id="btn-tab-rectify" class="whitespace-nowrap px-5 md:px-6 py-3 xl:py-4 bg-slate-100 border-b border-slate-300 text-slate-500 hover:text-slate-700 font-medium text-sm xl:text-base square-input transition-colors relative shrink-0">
+                            部委日常监管企业整改
+                            <span class="absolute top-1.5 right-1.5 md:right-1 bg-red-500 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full shadow-sm leading-none">1</span>
+                        </button>
+                        <button onclick="switchItemTab('tab-history')" id="btn-tab-history" class="whitespace-nowrap px-5 md:px-6 py-3 xl:py-4 bg-slate-100 border-b border-slate-300 text-slate-500 hover:text-slate-700 font-medium text-sm xl:text-base square-input transition-colors shrink-0">
+                            历史记录
+                        </button>
+                    </div>
+
+                    <div id="item-tab-content" class="w-full">
+                        
+                        <div id="tab-new" class="fade-in block pb-8 w-full">
+                            <div class="bg-white rounded-xl shadow-md border border-slate-100 mb-6 overflow-hidden w-full">
+                                <div class="px-4 md:px-6 py-4 xl:py-5 border-b border-slate-100 bg-slate-50/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+                                    <h3 class="text-base md:text-lg xl:text-xl font-semibold text-slate-800 flex items-center">
+                                        <i class="fa-solid fa-vial-virus text-govblue-600 mr-2"></i> 物品核心要素 (供智能体校验)
+                                    </h3>
+                                    <span class="text-[10px] md:text-xs xl:text-sm text-red-500 font-medium bg-red-50 px-2 py-1 square-input border border-red-100"><i class="fa-solid fa-asterisk"></i> 请确保填写信息与附件材料完全一致</span>
+                                </div>
+                                <div class="p-4 md:p-6 xl:p-8">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 xl:gap-6">
+                                        <div class="col-span-1 md:col-span-2 lg:col-span-1 xl:col-span-1">
+                                            <label class="block text-xs md:text-sm xl:text-base font-medium text-slate-700 mb-1.5">特殊物品类别</label>
+                                            <select class="w-full border border-slate-300 text-slate-800 px-3 py-2 xl:py-3 square-input focus:border-govblue-500 outline-none text-sm md:text-base">
+                                                <option value="">请选择类别...</option>
+                                                <option value="1">病原微生物 (含病毒、细菌等)</option>
+                                                <option value="2">人体组织 (含干细胞、血液等)</option>
+                                                <option value="3">生物制品 (含疫苗、抗体等)</option>
+                                                <option value="4">血液及其制品</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-span-1 md:col-span-2 lg:col-span-2 xl:col-span-2">
+                                            <label class="block text-xs md:text-sm xl:text-base font-medium text-slate-700 mb-1.5">物品准确名称 (中/英文)</label>
+                                            <input type="text" placeholder="例如：人诱导多能干细胞 (hiPSCs)" class="w-full border border-slate-300 text-slate-800 px-3 py-2 xl:py-3 square-input focus:border-govblue-500 outline-none text-sm md:text-base">
+                                        </div>
+                                        
+                                        <div class="col-span-1">
+                                            <label class="block text-xs md:text-sm xl:text-base font-medium text-slate-700 mb-1.5">申请数量及单位</label>
+                                            <div class="flex">
+                                                <input type="number" placeholder="数量" class="w-2/3 border border-slate-300 text-slate-800 px-3 py-2 xl:py-3 square-input focus:border-govblue-500 border-r-0 outline-none text-sm md:text-base">
+                                                <select class="w-1/3 border border-slate-300 bg-slate-50 text-slate-800 px-2 py-2 xl:py-3 square-input focus:border-govblue-500 outline-none text-sm md:text-base">
+                                                    <option>株</option>
+                                                    <option>毫升(ml)</option>
+                                                    <option>管</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-span-1 md:col-span-2 lg:col-span-1 xl:col-span-1">
+                                            <label class="block text-xs md:text-sm xl:text-base font-medium text-slate-700 mb-1.5">生产批号 (Batch No.)</label>
+                                            <input type="text" placeholder="填写准确批次号追溯" class="w-full border border-slate-300 text-slate-800 px-3 py-2 xl:py-3 square-input focus:border-govblue-500 outline-none text-sm md:text-base">
+                                        </div>
+                                        
+                                        <div class="col-span-1 md:col-span-2 lg:col-span-1 xl:col-span-2">
+                                            <label class="block text-xs md:text-sm xl:text-base font-medium text-slate-700 mb-1.5">进出境方向</label>
+                                            <div class="flex items-center h-10 xl:h-12 space-x-6">
+                                                <label class="flex items-center cursor-pointer">
+                                                    <input type="radio" name="direction" checked class="w-4 h-4 xl:w-5 xl:h-5 text-govblue-600 border-slate-300 focus:ring-govblue-500">
+                                                    <span class="ml-2 text-xs md:text-sm xl:text-base text-slate-700">进境</span>
+                                                </label>
+                                                <label class="flex items-center cursor-pointer">
+                                                    <input type="radio" name="direction" class="w-4 h-4 xl:w-5 xl:h-5 text-govblue-600 border-slate-300 focus:ring-govblue-500">
+                                                    <span class="ml-2 text-xs md:text-sm xl:text-base text-slate-700">出境</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl shadow-md border border-slate-100 mb-6 overflow-hidden w-full">
+                                <div class="px-4 md:px-6 py-4 xl:py-5 border-b border-slate-100 bg-slate-50/50">
+                                    <h3 class="text-base md:text-lg xl:text-xl font-semibold text-slate-800 flex items-center">
+                                        <i class="fa-solid fa-file-pdf text-govblue-600 mr-2"></i> 风险评估附件上传
+                                    </h3>
+                                </div>
+                                <div class="p-4 md:p-6 xl:p-8">
+                                    <div class="border-2 border-dashed border-slate-300 bg-slate-50 p-6 md:p-8 xl:p-12 text-center square-input mb-6 hover:bg-slate-100 transition-colors cursor-pointer" onclick="document.getElementById('file-upload-hidden').click()">
+                                        <i class="fa-solid fa-cloud-arrow-up text-3xl md:text-4xl xl:text-6xl text-slate-400 mb-3 xl:mb-4"></i>
+                                        <h4 class="text-slate-700 font-medium mb-1 text-sm md:text-base xl:text-lg">点击或拖拽文件至此区域上传</h4>
+                                        <p class="text-[10px] md:text-xs xl:text-sm text-slate-500 mt-2 leading-relaxed">必须包含附件2-1表、附件2-2申请书以及自我评估报告。<br>单文件大小不超过 50MB</p>
+                                        <input type="file" id="file-upload-hidden" class="hidden" multiple>
+                                    </div>
+
+                                    <div class="space-y-3">
+                                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 md:p-4 border border-slate-200 bg-white square-input gap-3">
+                                            <div class="flex items-center min-w-0">
+                                                <i class="fa-solid fa-file-pdf text-red-500 text-lg md:text-xl xl:text-2xl mr-3 shrink-0"></i>
+                                                <div class="min-w-0">
+                                                    <p class="text-xs md:text-sm xl:text-base font-medium text-slate-700 truncate">附件2-1_试点物品申请表_干细胞.pdf</p>
+                                                    <p class="text-[10px] md:text-xs xl:text-sm text-slate-400 mt-0.5 truncate">1.2 MB · 上传成功 (AI 提取生产批号匹配中...)</p>
+                                                </div>
+                                            </div>
+                                            <button class="text-slate-400 hover:text-red-500 transition-colors self-end sm:self-auto shrink-0"><i class="fa-solid fa-trash-can text-base md:text-lg"></i></button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex flex-col sm:flex-row justify-end mt-6 md:mt-8 gap-3">
+                                        <button class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-6 py-2 xl:py-3 xl:px-8 square-input font-medium transition-colors w-full sm:w-auto text-sm md:text-base">暂存草稿</button>
+                                        <button onclick="showCustomModal('系统即将调用 AI 智能体进行完备性和一致性校验，确认提交？')" class="bg-govblue-600 hover:bg-govblue-700 text-white px-6 py-2 xl:py-3 xl:px-8 square-input font-medium transition-colors shadow-md w-full sm:w-auto text-sm md:text-base whitespace-nowrap">触发预审并提交</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-renew" class="fade-in hidden pb-8 w-full">
+                            <div class="bg-white rounded-xl shadow-md border border-slate-100 overflow-hidden w-full">
+                                <div class="px-4 md:px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                                    <h3 class="font-semibold text-slate-800 text-base md:text-lg">快速选择临近过期单据</h3>
+                                </div>
+                                <div class="p-4 md:p-6">
+                                    <div class="flex flex-col md:flex-row items-start md:items-end space-y-3 md:space-y-0 md:space-x-4 mb-6">
+                                        <div class="w-full md:flex-1 max-w-2xl">
+                                            <label class="block text-xs md:text-sm font-medium text-slate-700 mb-1.5">选择半年内需续审的物品单据</label>
+                                            <select class="w-full border border-slate-300 text-slate-800 px-3 py-2 square-input focus:border-govblue-500 outline-none bg-slate-50 text-sm md:text-base">
+                                                <option value="">-- 请选择距过期 <170 天的综合评估报告 --</option>
+                                                <option value="1" selected>TJ-20251120-001 | 人诱导多能干细胞 | 剩余 12 天</option>
+                                                <option value="2">TJ-20251125-015 | 重组蛋白溶液 | 剩余 17 天</option>
+                                            </select>
+                                        </div>
+                                        <button class="w-full md:w-auto bg-govblue-50 text-govblue-600 border border-govblue-200 hover:bg-govblue-600 hover:text-white px-5 md:px-6 py-2 square-input font-medium transition-colors text-sm md:text-base shrink-0">
+                                            一键载入历史数据
+                                        </button>
+                                    </div>
+
+                                    <div class="opacity-70 pointer-events-none">
+                                        <h4 class="font-medium text-slate-700 mb-3 border-l-2 border-slate-400 pl-2 text-sm md:text-base">已载入数据 (不可修改)</h4>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 bg-slate-50 p-4 border border-slate-200 square-input mb-6">
+                                            <div>
+                                                <label class="block text-xs md:text-sm text-slate-500 mb-1">物品类别</label>
+                                                <input type="text" value="人体组织" readonly class="w-full bg-slate-100 border border-slate-300 text-slate-600 px-3 py-2 square-input text-sm md:text-base">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs md:text-sm text-slate-500 mb-1">物品准确名称</label>
+                                                <input type="text" value="人诱导多能干细胞 (hiPSCs)" readonly class="w-full bg-slate-100 border border-slate-300 text-slate-600 px-3 py-2 square-input text-sm md:text-base">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-end mt-4">
+                                        <button onclick="showCustomModal('到期重新申请将自动跳过企业初审及专家审核，直接进入12部委联合研判。确认提交？')" class="bg-govblue-600 hover:bg-govblue-700 text-white px-6 md:px-8 py-2 md:py-2.5 square-input font-medium transition-colors shadow-md text-sm md:text-base w-full sm:w-auto">提交重新申请</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-rectify" class="fade-in hidden pb-8 w-full">
+                            <div class="bg-red-50 border border-red-300 p-4 md:p-5 xl:p-6 mb-6 flex items-start square-input shadow-sm w-full">
+                                <i class="fa-solid fa-triangle-exclamation text-red-600 text-lg md:text-xl mt-0.5 mr-3 shrink-0"></i>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-red-800 text-sm md:text-base xl:text-lg">重大违规整改与账号冻结警告</h4>
+                                    <p class="text-xs md:text-sm xl:text-base text-red-700 mt-1.5 leading-relaxed">
+                                        根据《联合监管机制试点方案》，您的试点单位通关便利化资格现已<span class="font-bold underline">被部委冻结</span>。<br>
+                                        若逾期未提交整改报告，或经专家及部委审核仍不通过，将触发部委联合研判。<span class="font-bold">研判通过后，您将被正式列入黑名单，2年内系统不再接受任何申报申请！</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl shadow-md border border-slate-100 overflow-hidden w-full">
+                                <div class="px-4 md:px-6 py-4 border-b border-slate-100 bg-slate-50">
+                                    <h3 class="font-semibold text-slate-800 text-base md:text-lg">待办整改任务列表</h3>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full min-w-[900px] border-collapse text-sm xl:text-base text-left">
+                                        <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                                            <tr>
+                                                <th class="p-3 md:p-4 font-medium">整改单号</th>
+                                                <th class="p-3 md:p-4 font-medium">发起部委</th>
+                                                <th class="p-3 md:p-4 font-medium w-1/3">下发整改意见与要求</th>
+                                                <th class="p-3 md:p-4 font-medium">整改截止日期</th>
+                                                <th class="p-3 md:p-4 font-medium text-center">整改与管控状态</th>
+                                                <th class="p-3 md:p-4 font-medium text-center">操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr class="hover:bg-slate-50 transition-colors">
+                                                <td class="p-3 md:p-4 font-mono text-slate-800">ZG-20260525-01</td>
+                                                <td class="p-3 md:p-4 font-bold text-govblue-700">市卫健委</td>
+                                                <td class="p-3 md:p-4 text-slate-600">日常抽查发现实验室生物废弃物转运台账记录不全。要求补充完善近三个月台账记录，并提交企业盖章的管理整改承诺书。</td>
+                                                <td class="p-3 md:p-4 font-bold text-red-600">2026-06-01</td>
+                                                <td class="p-3 md:p-4 text-center">
+                                                    <div class="flex flex-col items-center gap-1.5">
+                                                        <span class="bg-red-100 text-red-700 px-2 py-1 text-xs md:text-sm font-bold square-input border border-red-200 whitespace-nowrap">待交报告</span>
+                                                        <span class="text-[10px] md:text-xs bg-slate-800 text-white px-2 py-0.5 square-input whitespace-nowrap"><i class="fa-solid fa-snowflake mr-1 text-blue-300"></i>账号冻结中</span>
+                                                    </div>
+                                                </td>
+                                                <td class="p-3 md:p-4 text-center">
+                                                    <button onclick="openRectificationModal('ZG-20260525-01')" class="bg-govblue-600 hover:bg-govblue-700 text-white px-3 md:px-4 py-1.5 square-input text-xs md:text-sm font-medium transition-colors shadow whitespace-nowrap">上传整改报告</button>
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50 transition-colors">
+                                                <td class="p-3 md:p-4 font-mono text-slate-800">ZG-20260520-05</td>
+                                                <td class="p-3 md:p-4 font-bold text-govblue-700">市药监局</td>
+                                                <td class="p-3 md:p-4 text-slate-600">冷链仓储温度记录系统出现断点。</td>
+                                                <td class="p-3 md:p-4 text-slate-500">2026-05-28</td>
+                                                <td class="p-3 md:p-4 text-center">
+                                                    <div class="flex flex-col items-center gap-1.5">
+                                                        <span class="bg-amber-100 text-amber-700 px-2 py-1 text-xs md:text-sm font-bold square-input border border-amber-200 whitespace-nowrap">已交待审</span>
+                                                        <span class="text-[10px] md:text-xs bg-slate-800 text-white px-2 py-0.5 square-input whitespace-nowrap"><i class="fa-solid fa-snowflake mr-1 text-blue-300"></i>账号冻结中</span>
+                                                    </div>
+                                                </td>
+                                                <td class="p-3 md:p-4 text-center">
+                                                    <button class="bg-slate-100 border border-slate-200 text-slate-400 cursor-not-allowed text-xs md:text-sm px-3 md:px-4 py-1.5 square-input whitespace-nowrap" disabled>等待部委反馈</button>
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50 transition-colors">
+                                                <td class="p-3 md:p-4 font-mono text-slate-800">ZG-20260410-02</td>
+                                                <td class="p-3 md:p-4 font-bold text-govblue-700">市生态环境局</td>
+                                                <td class="p-3 md:p-4 text-slate-600">危险废物储存间警示标识脱落，要求重新张贴规范标识。</td>
+                                                <td class="p-3 md:p-4 text-slate-500">2026-04-20</td>
+                                                <td class="p-3 md:p-4 text-center">
+                                                    <div class="flex flex-col items-center gap-1.5">
+                                                        <span class="bg-green-100 text-green-700 px-2 py-1 text-xs md:text-sm font-bold square-input border border-green-200 whitespace-nowrap">整改已通过</span>
+                                                        <span class="text-[10px] md:text-xs bg-green-500 text-white px-2 py-0.5 square-input whitespace-nowrap"><i class="fa-solid fa-unlock mr-1"></i>已解冻</span>
+                                                    </div>
+                                                </td>
+                                                <td class="p-3 md:p-4 text-center">
+                                                    <button onclick="openApprovalDetailsModal('ZG-20260410-02', '市生态环境局')" class="text-govblue-600 hover:underline text-xs md:text-sm font-medium whitespace-nowrap">查看审批详情</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-history" class="fade-in hidden pb-8 w-full">
+                            <div class="bg-white rounded-xl shadow-md border border-slate-100 overflow-hidden w-full">
+                                <div class="px-4 md:px-6 py-4 border-b border-slate-100 bg-slate-50 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                                    <h3 class="font-semibold text-slate-800 flex items-center text-base md:text-lg"><i class="fa-solid fa-clock-rotate-left mr-2 text-govblue-600"></i>历史申报记录</h3>
+                                    <div class="flex space-x-2 w-full md:w-auto">
+                                        <input type="text" placeholder="单号 / 物品名称..." class="flex-1 md:w-64 border border-slate-300 square-input px-3 py-1.5 text-sm focus:outline-none focus:border-govblue-500">
+                                        <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-1.5 square-input text-sm border border-slate-300 shrink-0">精确查询</button>
+                                    </div>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full min-w-[900px] border-collapse text-sm xl:text-base text-left">
+                                        <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                                            <tr>
+                                                <th class="p-3 md:p-4 font-medium">申报单号</th>
+                                                <th class="p-3 md:p-4 font-medium">申报物品名称</th>
+                                                <th class="p-3 md:p-4 font-medium">申报方向</th>
+                                                <th class="p-3 md:p-4 font-medium">提交时间</th>
+                                                <th class="p-3 md:p-4 font-medium text-center">最终状态</th>
+                                                <th class="p-3 md:p-4 font-medium text-center">操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr class="hover:bg-slate-50 transition-colors">
+                                                <td class="p-3 md:p-4 font-mono text-slate-600">TJ-20250110-001</td>
+                                                <td class="p-3 md:p-4 text-slate-800 font-medium">人诱导多能干细胞</td>
+                                                <td class="p-3 md:p-4 text-slate-600">进境</td>
+                                                <td class="p-3 md:p-4 text-slate-500">2025-01-10 09:30</td>
+                                                <td class="p-3 md:p-4 text-center"><span class="bg-green-50 text-green-600 px-2 py-1 text-xs md:text-sm border border-green-200 square-input whitespace-nowrap"><i class="fa-solid fa-check-double mr-1"></i>审批通过 (已生效)</span></td>
+                                                <td class="p-3 md:p-4 text-center">
+                                                    <button onclick="openHistoryDetailsDrawer()" class="text-govblue-600 hover:underline text-xs md:text-sm font-medium whitespace-nowrap">查看详情 (只读)</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <div id="history-details-drawer" class="absolute md:fixed inset-y-0 right-0 w-full md:w-2/3 lg:w-[600px] xl:w-[800px] bg-white shadow-2xl border-l border-slate-200 z-40 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+            <div class="px-4 md:px-6 py-4 xl:py-6 border-b border-slate-200 flex justify-between items-center bg-slate-50 shrink-0">
+                <h3 class="text-base md:text-lg xl:text-xl font-bold text-slate-800 flex items-center">
+                    <i class="fa-solid fa-clock-rotate-left text-govblue-600 mr-2"></i> 历史单据详情 (归档)
+                </h3>
+                <button onclick="closeHistoryDetailsDrawer()" class="text-slate-400 hover:text-slate-700 transition-colors">
+                    <i class="fa-solid fa-xmark text-xl xl:text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 md:space-y-6">
+                <div class="bg-green-50 border border-green-200 p-4 square-input flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+                    <div>
+                        <span class="text-green-800 font-bold text-base md:text-lg"><i class="fa-solid fa-check-double mr-2"></i>联合审批已通过</span>
+                        <p class="text-xs md:text-sm text-green-600 mt-1">单号: TJ-20250110-001 | 归档时间: 2025-01-25</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-700 mb-3 text-sm md:text-base border-l-4 border-slate-400 pl-2">当时填报要素快照</h4>
+                    <table class="w-full border-collapse border border-slate-200 text-xs md:text-sm xl:text-base text-left">
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-200 p-2 md:p-3 bg-slate-50 font-medium text-slate-600 w-1/3">特殊物品类别</td>
+                                <td class="border border-slate-200 p-2 md:p-3 text-slate-800">人体组织</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-200 p-2 md:p-3 bg-slate-50 font-medium text-slate-600">物品名称</td>
+                                <td class="border border-slate-200 p-2 md:p-3 text-slate-800 font-medium">人诱导多能干细胞</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t border-slate-200 bg-slate-50 flex justify-end shrink-0">
+                <button onclick="closeHistoryDetailsDrawer()" class="px-6 md:px-8 py-2 border border-slate-300 text-slate-700 bg-white font-medium square-input hover:bg-slate-100 transition-colors shadow-sm text-sm md:text-base">关闭窗口</button>
+            </div>
+        </div>
+
+        <div id="reject-details-modal" class="fixed inset-0 bg-slate-900/50 z-50 hidden flex items-center justify-center backdrop-blur-sm p-4 transition-opacity">
+            <div class="bg-white shadow-2xl max-w-lg w-full overflow-hidden flex flex-col max-h-[90vh] square-input transform scale-95 transition-transform" id="reject-details-modal-content">
+                <div class="px-5 md:px-6 py-4 border-b border-red-100 bg-red-50 flex justify-between items-center shrink-0">
+                    <h3 class="text-base md:text-lg font-bold text-red-800 flex items-center">
+                        <i class="fa-solid fa-circle-xmark text-red-600 mr-2"></i> 流程终止 / 一票否决详情
+                    </h3>
+                    <button onclick="closeRejectDetailsModal()" class="text-slate-400 hover:text-slate-700 transition-colors">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-5 md:p-6 overflow-y-auto space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3 gap-2">
+                        <span class="text-slate-500 text-xs md:text-sm">单号: TJ-20241105-022</span>
+                        <span class="bg-slate-100 text-slate-600 text-[10px] md:text-xs px-2 py-1 square-input font-medium whitespace-nowrap">节点: 12部委联合审批</span>
+                    </div>
+                    
+                    <div class="pt-1">
+                        <h4 class="text-sm font-bold text-slate-700 mb-2 border-l-2 border-red-500 pl-2">触发否决的部委</h4>
+                        <div class="text-red-700 font-bold bg-red-50 px-3 py-2 border border-red-200 inline-block square-input text-sm">
+                            市生态环境局
+                        </div>
+                    </div>
+
+                    <div class="pt-1">
+                        <h4 class="text-sm font-bold text-slate-700 mb-2 border-l-2 border-red-500 pl-2">具体驳回与否决意见</h4>
+                        <div class="bg-slate-50 border border-slate-200 p-3 md:p-4 square-input">
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                经核查，该企业上一年度在危险废弃物（动物尸体及血液样本）转移处置台账中存在严重漏报现象。目前尚未结案。基于生物安全“一票否决制”及联合惩戒原则，本次高风险样本进境申请不予许可。请企业先完成环保部门的整改及处罚程序后再行申报。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end pt-4 mt-2 border-t border-slate-100">
+                        <button onclick="closeRejectDetailsModal()" class="bg-white hover:bg-slate-50 text-slate-700 px-6 md:px-8 py-2 square-input font-medium transition-colors border border-slate-300 text-sm">我知道了</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="expert-rectification-modal" class="fixed inset-0 bg-slate-900/50 z-50 hidden flex items-center justify-center backdrop-blur-sm p-4 transition-opacity">
+            <div class="bg-white shadow-2xl max-w-lg w-full flex flex-col overflow-hidden max-h-[90vh] square-input transform scale-95 transition-transform" id="expert-rectification-modal-content">
+                <div class="px-5 md:px-6 py-4 border-b border-red-100 bg-red-50 flex justify-between items-center shrink-0">
+                    <h3 class="text-base md:text-lg font-bold text-red-800 flex items-center">
+                        <i class="fa-solid fa-triangle-exclamation text-red-600 mr-2"></i> 提交专家整改材料
+                    </h3>
+                    <button onclick="closeExpertRectificationModal()" class="text-slate-400 hover:text-slate-700 transition-colors">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-5 md:p-6 overflow-y-auto">
+                    <div class="mb-4 text-xs md:text-sm text-slate-600 bg-white p-3 border border-slate-200 square-input leading-relaxed">
+                        <span class="font-bold text-slate-800">专家整改要求：</span><br>
+                        附件3中的风险控制措施描述不够详尽，请补充废弃物处理的具体流程及合作方资质证明，修改后重新提交审查。
+                    </div>
+                    
+                    <div class="border-2 border-dashed border-slate-300 bg-slate-50 p-5 md:p-6 text-center square-input mb-4 hover:bg-slate-100 transition-colors cursor-pointer" onclick="document.getElementById('file-upload-expert').click()">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl md:text-4xl text-slate-400 mb-2"></i>
+                        <h4 class="text-slate-700 font-medium mb-1 text-sm md:text-base">点击重新上传修改后的《附件3》及补充资质</h4>
+                        <p class="text-[10px] md:text-xs text-slate-500">支持 PDF, ZIP 格式，最大 50MB</p>
+                        <input type="file" id="file-upload-expert" class="hidden">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-xs md:text-sm font-medium text-slate-700 mb-1.5">整改说明 (必填)</label>
+                        <textarea rows="3" class="w-full border border-slate-300 p-2 square-input focus:border-govblue-500 text-sm outline-none resize-none" placeholder="请简述您已修改或补充的内容，方便专家快速复核..."></textarea>
+                    </div>
+
+                    <div class="flex space-x-3 mt-6 pt-4 border-t border-slate-100">
+                        <button onclick="closeExpertRectificationModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 square-input font-medium transition-colors text-sm">取消</button>
+                        <button onclick="submitExpertRectificationModal()" class="flex-1 bg-govblue-600 hover:bg-govblue-700 text-white py-2 square-input font-medium transition-colors shadow text-sm">确认上传并重新提交</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="rectification-modal" class="fixed inset-0 bg-slate-900/50 z-50 hidden flex items-center justify-center backdrop-blur-sm p-4 transition-opacity">
+            <div class="bg-white shadow-2xl max-w-lg w-full flex flex-col overflow-hidden max-h-[90vh] square-input transform scale-95 transition-transform" id="rectification-modal-content">
+                <div class="px-5 md:px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center shrink-0">
+                    <h3 class="text-base md:text-lg font-bold text-slate-800 flex items-center">
+                        <i class="fa-solid fa-arrow-up-from-bracket text-govblue-600 mr-2"></i> 上传日常监管整改报告
+                    </h3>
+                    <button onclick="closeRectificationModal()" class="text-slate-400 hover:text-slate-700 transition-colors">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-5 md:p-6 overflow-y-auto">
+                    <div class="mb-4 text-xs md:text-sm text-slate-600 bg-red-50 p-3 border border-red-100 square-input leading-relaxed">
+                        针对整改单号 <span class="font-bold text-slate-800">ZG-20260525-01</span>，要求补充近三个月废弃物台账并提交承诺书。请将材料打包为 ZIP 格式上传。
+                    </div>
+                    
+                    <div class="border-2 border-dashed border-slate-300 bg-slate-50 p-6 md:p-8 text-center square-input mb-4 hover:bg-slate-100 transition-colors cursor-pointer" onclick="document.getElementById('file-upload-rectify').click()">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl md:text-4xl text-slate-400 mb-3"></i>
+                        <h4 class="text-slate-700 font-medium mb-1 text-sm md:text-base">点击或拖拽文件至此区域上传整改材料</h4>
+                        <p class="text-[10px] md:text-xs text-slate-500">仅支持 ZIP, RAR 压缩包格式，单文件不超过 50MB</p>
+                        <input type="file" id="file-upload-rectify" class="hidden">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-xs md:text-sm font-medium text-slate-700 mb-1.5">企业补充整改说明 (选填)</label>
+                        <textarea rows="3" class="w-full border border-slate-300 p-2 square-input focus:border-govblue-500 text-sm outline-none resize-none" placeholder="如对材料有额外说明请在此填写..."></textarea>
+                    </div>
+
+                    <div class="flex space-x-3 mt-6 pt-4 border-t border-slate-100">
+                        <button onclick="closeRectificationModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 square-input font-medium transition-colors text-sm">取消</button>
+                        <button onclick="submitRectificationModal()" class="flex-1 bg-govblue-600 hover:bg-govblue-700 text-white py-2 square-input font-medium transition-colors shadow text-sm whitespace-nowrap">确认上传并提交</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="approval-details-modal" class="fixed inset-0 bg-slate-900/50 z-50 hidden flex items-center justify-center backdrop-blur-sm p-4 transition-opacity">
+            <div class="bg-white shadow-2xl max-w-lg w-full flex flex-col overflow-hidden max-h-[90vh] square-input transform scale-95 transition-transform" id="approval-details-modal-content">
+                <div class="px-5 md:px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center shrink-0">
+                    <h3 class="text-base md:text-lg font-bold text-slate-800 flex items-center">
+                        <i class="fa-solid fa-file-circle-check text-green-600 mr-2"></i> 整改审批详情
+                    </h3>
+                    <button onclick="closeApprovalDetailsModal()" class="text-slate-400 hover:text-slate-700 transition-colors">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-5 md:p-6 overflow-y-auto space-y-4 md:space-y-5">
+                    <div class="bg-slate-50 border border-slate-200 p-3 square-input flex justify-between text-xs md:text-sm">
+                        <span class="text-slate-600">单号: <span id="appr-modal-order" class="font-bold text-slate-800 font-mono"></span></span>
+                        <span class="text-slate-600">部委: <span id="appr-modal-ministry" class="font-bold text-govblue-700"></span></span>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-700 mb-2 border-l-2 border-govblue-500 pl-2">已提交的整改材料</h4>
+                        <div class="flex items-center justify-between p-3 border border-slate-200 bg-white square-input">
+                            <div class="flex items-center min-w-0">
+                                <i class="fa-solid fa-file-zipper text-amber-500 text-base md:text-lg mr-2 shrink-0"></i>
+                                <span class="text-xs md:text-sm font-medium text-slate-700 truncate">危废储存间整改报告及现场照片.zip</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-700 mb-2 border-l-2 border-green-500 pl-2">部委最终审核意见</h4>
+                        <div class="bg-green-50 border border-green-200 p-3 md:p-4 square-input">
+                            <p class="text-xs md:text-sm text-green-800 leading-relaxed"><i class="fa-solid fa-check-circle mr-1"></i> 经审核复查，危险废物储存间警示标识已按标准重新张贴，现场照片清晰且符合规范要求，隐患已消除。本次整改予以通过。</p>
+                            <div class="mt-2 text-[10px] md:text-xs text-green-600 text-right font-medium">完成时间: 2026-04-18 10:30</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end pt-4 mt-2 border-t border-slate-100">
+                        <button onclick="closeApprovalDetailsModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 md:px-8 py-2 square-input font-medium transition-colors border border-slate-300 text-sm">关闭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="custom-modal" class="fixed inset-0 bg-slate-900/50 z-50 hidden flex items-center justify-center backdrop-blur-sm p-4 transition-opacity">
+            <div class="bg-white shadow-2xl max-w-[90vw] sm:max-w-sm w-full overflow-hidden square-input transform scale-95 transition-transform" id="custom-modal-content">
+                <div class="p-6 md:p-8">
+                    <div class="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 rounded-full bg-blue-100 text-govblue-600 mx-auto mb-4">
+                        <i class="fa-solid fa-question text-xl md:text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-center text-slate-800 mb-2">操作确认</h3>
+                    <p class="text-slate-600 text-center text-sm md:text-base mb-6 leading-relaxed" id="custom-modal-text">您确定要执行此操作吗？</p>
+                    <div class="flex space-x-3 border-t border-slate-100 pt-4">
+                        <button onclick="closeCustomModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 square-input font-medium transition-colors text-sm">取消</button>
+                        <button onclick="executeAndCloseModal()" class="flex-1 bg-govblue-600 hover:bg-govblue-700 text-white py-2 square-input font-medium transition-colors shadow text-sm">确认</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="drawer" class="absolute md:fixed inset-y-0 right-0 w-full md:w-96 xl:w-[28rem] bg-white shadow-2xl border-l border-slate-200 z-40 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col max-h-screen">
+            <div class="px-5 md:px-6 py-4 xl:py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50 shrink-0">
+                <h3 class="text-base md:text-lg xl:text-xl font-semibold text-slate-800">节点流转详情</h3>
+                <button onclick="closeDrawer()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-xl xl:text-2xl"></i></button>
+            </div>
+            <div class="p-5 md:p-6 xl:p-8 flex-1 overflow-y-auto">
+                <div class="mb-5 md:mb-6 xl:mb-8">
+                    <h4 class="text-[10px] md:text-xs xl:text-sm font-bold text-slate-400 uppercase tracking-wide mb-1.5 md:mb-2">处理节点</h4>
+                    <p class="text-slate-800 font-medium text-sm md:text-base xl:text-lg" id="drawer-node-name">企业提交资料 (资质验核)</p>
+                </div>
+                <div class="mb-5 md:mb-6 xl:mb-8">
+                    <h4 class="text-[10px] md:text-xs xl:text-sm font-bold text-slate-400 uppercase tracking-wide mb-1.5 md:mb-2">处理时间</h4>
+                    <p class="text-slate-800 text-sm md:text-base xl:text-lg" id="drawer-time">2026-05-20 10:30:45</p>
+                </div>
+                <div class="mb-5 md:mb-6 xl:mb-8">
+                    <h4 class="text-[10px] md:text-xs xl:text-sm font-bold text-slate-400 uppercase tracking-wide mb-1.5 md:mb-2">处理意见 / 系统反馈</h4>
+                    <div class="bg-slate-50 border border-slate-200 p-4 xl:p-5 square-input text-xs md:text-sm xl:text-base text-slate-700 leading-relaxed" id="drawer-feedback">
+                        智能体AI预审完成。<br>完备性检查：通过（缺漏项：0）<br>一致性检查：通过（生产批号比全相似度 100%）。已自动流转至专家评审池。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        function switchMenu(viewId) {
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-unit-app').classList.add('hidden');
+            document.getElementById('view-item-app').classList.add('hidden');
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('bg-govblue-700', 'border-blue-400', 'text-white');
+                item.classList.add('text-blue-200', 'border-transparent');
+            });
+            
+            const activeView = document.getElementById('view-' + viewId);
+            if(activeView) {
+                activeView.classList.remove('hidden');
+                void activeView.offsetWidth; 
+                activeView.classList.add('fade-in');
+            }
+
+            const activeNav = document.getElementById('nav-' + viewId);
+            if(activeNav) {
+                activeNav.classList.remove('text-blue-200', 'border-transparent');
+                activeNav.classList.add('bg-govblue-700', 'border-blue-400', 'text-white');
+            }
+
+            const titles = {
+                'dashboard': '工作台首页',
+                'unit-app': '试点单位认证申报',
+                'item-app': '试点物品申报'
+            };
+            document.getElementById('page-title').innerText = titles[viewId] || '工作台首页';
+            
+            if(window.innerWidth < 768) {
+                toggleSidebar();
+            }
+        }
+
+        function switchItemTab(tabId) {
+            const tabs = ['tab-new', 'tab-renew', 'tab-rectify', 'tab-history'];
+            tabs.forEach(t => {
+                const el = document.getElementById(t);
+                if(el) {
+                    el.classList.add('hidden');
+                    el.classList.remove('block');
+                }
+                
+                const btn = document.getElementById('btn-' + t);
+                if(btn) {
+                    btn.classList.remove('bg-white', 'border-t', 'border-l', 'border-r', 'text-govblue-700', '-mb-px');
+                    btn.classList.add('bg-slate-100', 'border-b', 'text-slate-500');
+                }
+            });
+            
+            const activeView = document.getElementById(tabId);
+            if(activeView) {
+                activeView.classList.remove('hidden');
+                void activeView.offsetWidth; 
+                activeView.classList.add('fade-in', 'block');
+            }
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'border-b', 'text-slate-500');
+                activeBtn.classList.add('bg-white', 'border-t', 'border-l', 'border-r', 'text-govblue-700', '-mb-px');
+            }
+        }
+
+        function openHistoryDetailsDrawer() {
+            document.getElementById('history-details-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeHistoryDetailsDrawer() {
+            document.getElementById('history-details-drawer').classList.add('translate-x-full');
+        }
+
+        function openRejectDetailsModal() {
+            const modal = document.getElementById('reject-details-modal');
+            const content = document.getElementById('reject-details-modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeRejectDetailsModal() {
+            const modal = document.getElementById('reject-details-modal');
+            const content = document.getElementById('reject-details-modal-content');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); }, 150);
+        }
+
+        function openExpertRectificationModal(orderId) {
+            const modal = document.getElementById('expert-rectification-modal');
+            const content = document.getElementById('expert-rectification-modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeExpertRectificationModal() {
+            const modal = document.getElementById('expert-rectification-modal');
+            const content = document.getElementById('expert-rectification-modal-content');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); }, 150);
+        }
+
+        function submitExpertRectificationModal() {
+            closeExpertRectificationModal();
+            setTimeout(() => { showToast("整改材料已重新提交，正等待专家复核！"); }, 200);
+        }
+
+        function openRectificationModal(orderId) {
+            const modal = document.getElementById('rectification-modal');
+            const content = document.getElementById('rectification-modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeRectificationModal() {
+            const modal = document.getElementById('rectification-modal');
+            const content = document.getElementById('rectification-modal-content');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); }, 150);
+        }
+
+        function submitRectificationModal() {
+            closeRectificationModal();
+            setTimeout(() => { showToast("整改报告上传成功，已流转至部委审核！"); }, 200);
+        }
+
+        function openApprovalDetailsModal(orderId, ministry) {
+            document.getElementById('appr-modal-order').innerText = orderId;
+            document.getElementById('appr-modal-ministry').innerText = ministry;
+            const modal = document.getElementById('approval-details-modal');
+            const content = document.getElementById('approval-details-modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeApprovalDetailsModal() {
+            const modal = document.getElementById('approval-details-modal');
+            const content = document.getElementById('approval-details-modal-content');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); }, 150);
+        }
+
+        function showCustomModal(text) {
+            document.getElementById('custom-modal-text').innerText = text;
+            const modal = document.getElementById('custom-modal');
+            const content = document.getElementById('custom-modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeCustomModal() {
+            const modal = document.getElementById('custom-modal');
+            const content = document.getElementById('custom-modal-content');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); }, 150);
+        }
+
+        function executeAndCloseModal() {
+            closeCustomModal();
+            setTimeout(() => { showToast("操作已成功提交，系统流转中..."); }, 200);
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-20 right-1/2 translate-x-1/2 md:right-8 md:translate-x-0 bg-slate-800 text-white px-5 md:px-6 py-2 md:py-3 square-input shadow-xl z-50 fade-in flex items-center text-xs md:text-sm xl:text-base max-w-[90vw] md:max-w-md';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-green-400 mr-2 md:mr-3 shrink-0"></i> <span class="break-words">${message}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function showNodeDetails(nodeId) {
+            const drawer = document.getElementById('drawer');
+            if(nodeId === 'node1') {
+                document.getElementById('drawer-node-name').innerText = '企业提交资料 (资质验核)';
+                document.getElementById('drawer-time').innerText = '2026-05-20 10:30:45';
+                document.getElementById('drawer-feedback').innerHTML = '智能体AI预审完成。<br>完备性检查：通过（缺漏项：0）<br>一致性检查：通过（生产批号比对相似度 100%）。已自动流转至专家评审池。';
+            } else if (nodeId === 'node2') {
+                document.getElementById('drawer-node-name').innerHTML = '<span class="text-red-600">专家风险评估 (需整改)</span>';
+                document.getElementById('drawer-time').innerText = '2026-05-22 09:15:20';
+                document.getElementById('drawer-feedback').innerHTML = '<span class="text-red-600 font-bold">退回原因：</span><br><br>附件3中的风险控制措施描述不够详尽，请补充废弃物处理的具体流程（内部转运路径、最终消毒方式）及合作环保处理公司的最新资质证明复印件，修改后重新提交审查。';
+            }
+            drawer.classList.remove('translate-x-full');
+        }
+
+        function closeDrawer() {
+            document.getElementById('drawer').classList.add('translate-x-full');
+        }
+    </script>
+</body>
+</html>
